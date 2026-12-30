@@ -1,0 +1,22 @@
+# dependencies และผลการ build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# ค่าลับ: ห้าม commit ยกเว้น .env.example
+.env
+.env.*
+!.env.example
+
+# ไฟล์ของระบบ / เครื่องมือ
+.DS_Store
+npm-debug.log*
+coverage/
+playwright-report/
+test-results/
+
+# ไฟล์อัปโหลดและ dump ฐานข้อมูล (ห้ามอยู่ใน repo)
+*.dump
+*.sql.gz

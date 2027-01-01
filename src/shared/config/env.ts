@@ -28,8 +28,8 @@ const baseEnvSchema = z.object({
   DATABASE_SSL: z.enum(["disable", "require", "verify-full"]),
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
 
-  AUTH_MODE: z.enum(["his", "mock"]),
-  HIS_LOGIN_URL: z.url().optional(),
+  // ใช้ HIS จริงทุกสภาพแวดล้อม ไม่มีโหมดจำลอง (P0-20)
+  HIS_LOGIN_URL: z.url(),
   HIS_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(8000),
 
   SESSION_COOKIE_NAME: z.string().min(1),
@@ -57,22 +57,8 @@ const envSchema = baseEnvSchema.superRefine((env, context) => {
 
   const isProduction = env.NODE_ENV === "production";
 
-  // production ห้ามใช้ HIS จำลอง (ไม่งั้นใครก็ login ได้)
-  if (isProduction && env.AUTH_MODE === "mock") {
-    addProblem("AUTH_MODE", "production ห้ามตั้งเป็น mock");
-  }
-
-  // ใช้ HIS จริงต้องมี URL
-  if (env.AUTH_MODE === "his" && !env.HIS_LOGIN_URL) {
-    addProblem("HIS_LOGIN_URL", "ต้องระบุเมื่อ AUTH_MODE=his");
-  }
-
   // production ต้องเรียก HIS ผ่าน https เพราะรหัสผ่านผู้ใช้วิ่งผ่านเส้นทางนี้
-  if (
-    isProduction &&
-    env.HIS_LOGIN_URL &&
-    !env.HIS_LOGIN_URL.startsWith("https://")
-  ) {
+  if (isProduction && !env.HIS_LOGIN_URL.startsWith("https://")) {
     addProblem("HIS_LOGIN_URL", "production ต้องเป็น https://");
   }
 

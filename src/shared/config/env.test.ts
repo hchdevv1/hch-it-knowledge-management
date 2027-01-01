@@ -7,7 +7,6 @@ const validProductionEnv = {
   APP_BASE_URL: "https://hchit-km.example",
   DATABASE_URL: "postgres://hchit_km_app:pw@db.example:5432/hchit_km",
   DATABASE_SSL: "require",
-  AUTH_MODE: "his",
   HIS_LOGIN_URL: "https://his.example/login",
   SESSION_COOKIE_NAME: "hchit_km_session",
   SESSION_TOKEN_PEPPER: "x".repeat(40),
@@ -38,7 +37,6 @@ describe("parseEnv", () => {
   });
 
   it.each([
-    ["AUTH_MODE", "mock", "production ห้ามตั้งเป็น mock"],
     ["HIS_LOGIN_URL", "http://his.example/login", "production ต้องเป็น https://"],
     ["DATABASE_SSL", "disable", "production ต้องเป็น require ขึ้นไป"],
     ["LOG_LEVEL", "debug", "production ห้ามใช้ debug"],
@@ -50,12 +48,12 @@ describe("parseEnv", () => {
     expect(message).toContain(expectedText);
   });
 
-  it("ต้องมี HIS_LOGIN_URL เมื่อ AUTH_MODE=his", () => {
+  it("ต้องมี HIS_LOGIN_URL เสมอ (ใช้ HIS จริงทุกที่)", () => {
     const message = errorMessageOf({
       ...validProductionEnv,
       HIS_LOGIN_URL: undefined,
     });
-    expect(message).toContain("HIS_LOGIN_URL: ต้องระบุเมื่อ AUTH_MODE=his");
+    expect(message).toContain("HIS_LOGIN_URL: ไม่ได้ตั้งค่า");
   });
 
   it("ข้อความ error ไม่มีค่าลับ (บอกแค่ชื่อตัวแปร)", () => {

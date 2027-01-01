@@ -20,14 +20,13 @@ export type HisFailureReason =
 export type HisLoginResult =
   { ok: true; identity: HisIdentity } | { ok: false; reason: HisFailureReason };
 
-// คำตอบดิบจาก HIS (สถานะ HTTP + เนื้อหา) — ทั้งของจริงและของจำลองต้องคืนรูปแบบนี้
+// คำตอบดิบจาก HIS (สถานะ HTTP + เนื้อหา)
 export type HisRawResponse = {
   status: number;
   body: unknown;
 };
 
-// "ช่องทาง" ส่งคำขอไป HIS: ของจริงใช้ HTTP, ของจำลองตอบจากข้อมูลในโค้ด
-// signal ใช้ยกเลิกเมื่อหมดเวลา
+// "ช่องทาง" ส่งคำขอไป HIS (HTTP) — signal ใช้ยกเลิกเมื่อหมดเวลา
 export type HisTransport = (
   request: { usercode: string; password: string },
   signal: AbortSignal,

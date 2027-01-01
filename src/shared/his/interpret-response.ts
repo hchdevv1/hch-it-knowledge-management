@@ -1,7 +1,7 @@
 import type { HisLoginResult, HisRawResponse } from "./types";
 
 // แปลคำตอบดิบจาก HIS เป็นผล login ตามสัญญา CT-HIS
-// เป็นฟังก์ชันล้วน (ไม่เรียกเครือข่าย) จึง test ได้ง่าย และใช้ร่วมกันทั้ง HIS จริงและจำลอง
+// เป็นฟังก์ชันล้วน (ไม่เรียกเครือข่าย) จึง test กฎการแปลผลได้ครบทุกกรณีโดยไม่ต้องรอให้ HIS ตอบแบบนั้นจริง
 
 function readText(body: Record<string, unknown>, field: string): string {
   const value = body[field];

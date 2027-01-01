@@ -1,7 +1,7 @@
 import { interpretHisResponse } from "./interpret-response";
 import type { HisLoginResult, HisTransport } from "./types";
 
-// ตัวเรียก HIS: ส่งคำขอผ่าน transport (ของจริงหรือจำลอง) พร้อมจำกัดเวลา แล้วแปลผล
+// ตัวเรียก HIS: ส่งคำขอผ่าน transport พร้อมจำกัดเวลา แล้วแปลผล
 // ทุกความผิดพลาดกลายเป็น { ok: false, reason } — ไม่ throw ให้ผู้เรียก
 // ห้าม log หรือเก็บรหัสผ่าน (BR-D1-03)
 

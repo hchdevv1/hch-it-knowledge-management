@@ -18,8 +18,10 @@
 ## สถานะปัจจุบัน
 
 - Phase: 5 — Implementation
-- ขั้นที่กำลังทำ: Module 0 — ตั้งโปรเจกต์ โค้ดครบแล้ว (PR #1–#10) รอ Review ปิด Module และ tag `module-0`; ถัดไปคือ Module 1 — สิทธิ์
-- บทเรียนล่าสุด: `../project-proposal-final/phase-5-implementation/lessons/00-setup.md` (§9 ผล Review ยังว่าง)
+- ขั้นที่กำลังทำ: Module 1 — สิทธิ์ (ยังไม่เริ่ม Kickoff); Module 0 ปิดแล้ว 1 ม.ค. 2027 (tag `module-0`)
+- งานแรกของ Module 1: ตรวจ env ตอนเซิร์ฟเวอร์ start (ตอนนี้ตรวจตอนเรียก `getEnv()` ครั้งแรก — ดู `phase-5-implementation/codebase/module-0.md` §9)
+- บทเรียนล่าสุด: `../project-proposal-final/phase-5-implementation/lessons/00-setup.md`
+- แผนที่โค้ด: `../project-proposal-final/phase-5-implementation/codebase/README.md` (อัปเดตเมื่อจบแต่ละ Module)
 - Gate 1 ผ่านแล้ว 30 ธ.ค. 2026 (`phase-4-data-api/ai/09-traceability-and-gate-1.md` §5)
 
 ## วิธีทำงาน (สรุป — ฉบับเต็มอยู่ใน 05)

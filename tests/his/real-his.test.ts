@@ -1,3 +1,4 @@
+import { createServer, type AddressInfo, type Socket } from "node:net";
 import { describe, expect, it } from "vitest";
 import { createHisClient } from "@/shared/his/his-client";
 import { createHttpTransport } from "@/shared/his/http-transport";
@@ -61,5 +62,31 @@ describe("HIS Login API จริง", () => {
       ok: false,
       reason: "UNAVAILABLE",
     });
+  });
+
+  it("ปลายทางไม่ตอบภายในเวลา → TIMEOUT", async () => {
+    // เปิดเซิร์ฟเวอร์ TCP บนเครื่องที่ "รับสายแต่ไม่พูด" (ไม่ตอบอะไรเลย)
+    // ไม่ใช่ HIS จำลอง: ไม่ส่งคำตอบแบบ HIS — ทดสอบแค่ว่า client ตัดสายเมื่อครบเวลา
+    const openSockets = new Set<Socket>();
+    const silentServer = createServer((socket) => openSockets.add(socket));
+    await new Promise<void>((resolve) =>
+      silentServer.listen(0, "127.0.0.1", resolve),
+    );
+    const { port } = silentServer.address() as AddressInfo;
+
+    try {
+      const client = createHisClient(
+        createHttpTransport(`http://127.0.0.1:${port}/`),
+        300,
+      );
+      expect(await client.login("anyone", "x")).toEqual({
+        ok: false,
+        reason: "TIMEOUT",
+      });
+    } finally {
+      // ปิดทุกการเชื่อมต่อก่อนปิดเซิร์ฟเวอร์ ไม่ให้ค้างหลังทดสอบ
+      openSockets.forEach((socket) => socket.destroy());
+      await new Promise((resolve) => silentServer.close(resolve));
+    }
   });
 });

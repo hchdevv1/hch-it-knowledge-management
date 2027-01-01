@@ -153,6 +153,10 @@ export default defineConfig([
 
   globalIgnores([
     ".next/**",
+    // โฟลเดอร์ build และผลลัพธ์ของ Playwright E2E (ไฟล์ที่เครื่องสร้าง ไม่ต้องตรวจ)
+    ".next-e2e/**",
+    "test-results/**",
+    "playwright-report/**",
     "node_modules/**",
     "next-env.d.ts",
     "coverage/**",

@@ -1,0 +1,140 @@
+/*
+ * Design token ของทั้ง 2 ธีม — ค่าตาม Phase 3 06 §2 (ห้ามเปลี่ยนค่าโดยไม่บันทึกใน Decision Log)
+ * ธีมเลือกด้วย <html data-theme="minimal|manga">
+ * component ทุกตัวต้องอ้าง token เหล่านี้ ห้ามเขียนค่าสี/ขนาดตรง ๆ
+ */
+
+/* ---------- ค่าที่เหมือนกันทั้ง 2 ธีม ---------- */
+:root {
+  --radius-pill: 999px;
+  --transition-speed: 0.28s;
+  --max-w: 1240px;
+
+  /* ขนาดตัวอักษร */
+  --font-size-body: 16px;
+  --font-size-form: 15px;
+  --font-size-caption: 14px;
+  --font-size-badge: 12px;
+  --font-size-page-title: 32px;
+  --line-height-body: 1.7; /* ภาษาไทย: สระและวรรณยุกต์ต้องไม่ชนกัน */
+
+  /* ระยะห่าง สเกล 4 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+}
+
+/* ---------- Minimal (ค่าเริ่มต้น) ---------- */
+:root,
+[data-theme="minimal"] {
+  --bg-page: #f8fafc;
+  --bg-page-pattern: none;
+  --bg-nav: rgba(255, 255, 255, 0.9);
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --bg-input: #ffffff;
+  --bg-chip: #f1f5f9;
+  --bg-chip-active: #2563eb;
+  --bg-badge: #eff6ff;
+  --bg-modal-overlay: rgba(15, 23, 42, 0.45);
+  --bg-footer: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+  --text-badge: #1d4ed8;
+  --text-chip-active: #ffffff;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-secondary: #0d9488;
+  --accent-warning: #d97706;
+  --accent-danger: #dc2626;
+
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-width: 1px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* เงานุ่ม — เอกสารระบุเพียง "เงานุ่ม" ค่าละเอียดกำหนดที่นี่ */
+  --shadow-sm:
+    0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-btn: 0 4px 14px rgba(37, 99, 235, 0.25);
+  --hover-transform: translateY(-3px);
+
+  --font-display: var(--font-inter), var(--font-noto-sans-thai), sans-serif;
+  --font-body: var(--font-inter), var(--font-noto-sans-thai), sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --heading-transform: none;
+  --page-title-shadow: none;
+  --card-stripe-display: none;
+}
+
+/* ---------- Manga ---------- */
+[data-theme="manga"] {
+  --bg-page: #fff9e6;
+  --bg-page-pattern: radial-gradient(
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1.5px
+  );
+  --bg-nav: #ffe033;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #fff3c4;
+  --bg-input: #ffffff;
+  --bg-chip: #ffffff;
+  --bg-chip-active: #000000;
+  --bg-badge: #ffe033;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.65);
+  --bg-footer: #ffe033;
+
+  --text-primary: #000000;
+  --text-secondary: #1e1e1e;
+  --text-muted: #333333;
+  --text-on-accent: #ffffff; /* ดูกฎคอนทราสต์ Phase 3 06 §3 ข้อ 3 */
+  --text-badge: #000000;
+  --text-chip-active: #ffe033;
+
+  --accent-primary: #ff5722;
+  --accent-primary-hover: #e64a19;
+  --accent-secondary: #00b4d8;
+  --accent-warning: #ffe033;
+  --accent-danger: #ff2e63;
+
+  --border-color: #000000;
+  --border-strong: #000000;
+  --border-width: 3px;
+
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  --shadow-sm: 3px 3px 0 #000;
+  --shadow-md: 5px 5px 0 #000;
+  --shadow-lg: 8px 8px 0 #000;
+  --shadow-btn: 4px 4px 0 #000;
+  --hover-transform: translate(3px, 3px);
+
+  --font-display:
+    var(--font-kanit-latin), var(--font-space-grotesk), var(--font-kanit-thai),
+    var(--font-noto-sans-thai), sans-serif;
+  --font-body:
+    var(--font-space-grotesk), var(--font-noto-sans-thai), sans-serif;
+  --font-mono: var(--font-space-grotesk), ui-monospace, monospace;
+
+  --heading-transform: uppercase;
+  --page-title-shadow: 3px 3px 0 #000;
+  --card-stripe-display: block;
+}

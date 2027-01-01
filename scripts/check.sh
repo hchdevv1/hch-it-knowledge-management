@@ -67,9 +67,12 @@ npx next build > /dev/null
 done_step "next build"
 
 # ---- 6) E2E ----
-step "6/6 Playwright E2E"
-echo "ยังไม่มี (เพิ่มใน PR 8 ของ Module 0) — ข้าม"
-PASSED_STEPS+=("- E2E: ข้าม (ยังไม่มี Playwright จนถึง PR 8)")
+step "6/6 Playwright E2E (ทั้ง 2 ธีม + axe-core)"
+# ใช้ฐานข้อมูล hchit_km_test ที่สร้างในขั้น 3 และโฟลเดอร์ build แยก (.next-e2e)
+E2E_OUTPUT=$(npx playwright test 2>&1) || { echo "$E2E_OUTPUT"; exit 1; }
+echo "$E2E_OUTPUT" | tail -3
+E2E_SUMMARY=$(echo "$E2E_OUTPUT" | grep -E "^[[:space:]]+[0-9]+ passed" | sed -E 's/^[[:space:]]+//')
+done_step "E2E: ${E2E_SUMMARY}"
 
 echo ""
 echo "=== สรุปผล npm run check (commit $(git rev-parse --short HEAD)) ==="

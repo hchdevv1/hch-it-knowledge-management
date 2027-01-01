@@ -31,6 +31,8 @@ export default defineConfig([
       // ไฟล์ index.ts ของแต่ละ module = ประตูหน้า (public API) ที่เดียวที่ module อื่นเข้าได้
       "boundaries/files": [
         { pattern: "src/modules/*/index.ts", category: "public-api" },
+        // ข้อยกเว้นเดียวของ src/app → shared/db: GET /health ต้องตรวจการเชื่อมต่อฐานข้อมูล (Phase 4 07 §2)
+        { pattern: "src/app/health/route.ts", category: "health-route" },
       ],
     },
     rules: {
@@ -56,6 +58,14 @@ export default defineConfig([
                   file: { categories: "public-api" },
                 },
               },
+            },
+
+            {
+              from: {
+                element: { type: "app" },
+                file: { categories: "health-route" },
+              },
+              allow: { to: { element: { type: "shared-db" } } },
             },
 
             // src/workers → ประตูหน้าของ module และ shared ทั้งหมด

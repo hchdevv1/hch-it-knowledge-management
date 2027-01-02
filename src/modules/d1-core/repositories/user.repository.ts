@@ -54,3 +54,17 @@ export async function insertUser(
   });
   return manager.save(UserEntity, user);
 }
+
+// login สำเร็จ: อัปเดตชื่อจาก HIS และเวลา login ล่าสุด
+// SQL เทียบเท่า: UPDATE hchit_km.users SET his_username = $2, last_login_at = now() WHERE id = $1
+export async function recordSuccessfulLogin(
+  manager: EntityManager,
+  userId: string,
+  hisUsername: string,
+): Promise<void> {
+  await manager.update(
+    UserEntity,
+    { id: userId },
+    { hisUsername, lastLoginAt: () => "now()" },
+  );
+}

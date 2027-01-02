@@ -1,5 +1,4 @@
 // ประตูหน้าของ shared/auth
-// ตอนนี้มีเฉพาะ session — authorize() และค่าคงที่ permission มาใน PR ถัดไป
 export {
   createSession,
   deleteSession,
@@ -11,3 +10,12 @@ export type {
   SessionIdentity,
   SessionRecord,
 } from "./session-store";
+
+export { PERMISSIONS } from "./permissions";
+export type { Permission, Scope } from "./permissions";
+
+export { loadCurrentUser } from "./current-user";
+export type { CurrentUser } from "./current-user";
+
+export { authorize, checkPermission } from "./authorize";
+export type { DeniedAuditInfo, ResourceContext } from "./authorize";

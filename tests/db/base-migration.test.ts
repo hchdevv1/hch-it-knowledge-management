@@ -18,10 +18,10 @@ describe("migration 00 base", () => {
         WHERE n.nspname = 'hchit_km'
         ORDER BY p.proname`,
     );
-    expect(rows.map((row) => row.proname)).toEqual([
-      "forbid_mutation",
-      "set_updated_at",
-    ]);
+    // ใช้ arrayContaining เพราะ migration ถัดไปเพิ่มฟังก์ชันของตัวเองใน schema เดียวกัน
+    expect(rows.map((row) => row.proname)).toEqual(
+      expect.arrayContaining(["forbid_mutation", "set_updated_at"]),
+    );
   });
 
   it("มีตารางประวัติ typeorm_migrations (แอปมองเห็นแต่ไม่มีสิทธิ์อ่าน)", async () => {

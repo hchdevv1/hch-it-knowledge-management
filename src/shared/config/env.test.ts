@@ -7,7 +7,9 @@ const validProductionEnv = {
   APP_BASE_URL: "https://hchit-km.example",
   DATABASE_URL: "postgres://hchit_km_app:pw@db.example:5432/hchit_km",
   DATABASE_SSL: "require",
-  HIS_LOGIN_URL: "https://his.example/login",
+  HIS_BASE_URL: "https://his.example/app",
+  HIS_LOGIN_PATH: "loginKM",
+  HIS_USER_INFO_PATH: "userInfoKM",
   SESSION_COOKIE_NAME: "hchit_km_session",
   SESSION_TOKEN_PEPPER: "x".repeat(40),
   FILE_STORAGE_ROOT: "/var/lib/hchit-km/files",
@@ -37,7 +39,9 @@ describe("parseEnv", () => {
   });
 
   it.each([
-    ["HIS_LOGIN_URL", "http://his.example/login", "production ต้องเป็น https://"],
+    ["HIS_BASE_URL", "http://his.example/app", "production ต้องเป็น https://"],
+    ["HIS_LOGIN_PATH", "a/b", "ค่าไม่ถูกต้อง"],
+    ["HIS_TLS_PIN_SHA256", "not-a-fingerprint", "ค่าไม่ถูกต้อง"],
     ["DATABASE_SSL", "disable", "production ต้องเป็น require ขึ้นไป"],
     ["LOG_LEVEL", "debug", "production ห้ามใช้ debug"],
     ["FILE_STORAGE_ROOT", "files", "ต้องเป็น absolute path"],
@@ -48,12 +52,39 @@ describe("parseEnv", () => {
     expect(message).toContain(expectedText);
   });
 
-  it("ต้องมี HIS_LOGIN_URL เสมอ (ใช้ HIS จริงทุกที่)", () => {
+  it("ต้องมี HIS_BASE_URL เสมอ (ใช้ HIS จริงทุกที่)", () => {
     const message = errorMessageOf({
       ...validProductionEnv,
-      HIS_LOGIN_URL: undefined,
+      HIS_BASE_URL: undefined,
     });
-    expect(message).toContain("HIS_LOGIN_URL: ไม่ได้ตั้งค่า");
+    expect(message).toContain("HIS_BASE_URL: ไม่ได้ตั้งค่า");
+  });
+
+  it("รับลายนิ้วมือใบรับรองทั้งแบบมี : และไม่มี :", () => {
+    const withColons = Array(32).fill("AB").join(":");
+    const withoutColons = "ab".repeat(32);
+    expect(
+      errorMessageOf({ ...validProductionEnv, HIS_TLS_PIN_SHA256: withColons }),
+    ).toBe("");
+    expect(
+      errorMessageOf({
+        ...validProductionEnv,
+        HIS_TLS_PIN_SHA256: withoutColons,
+      }),
+    ).toBe("");
+  });
+
+  it("ตรึงใบรับรองได้เฉพาะเมื่อ HIS เป็น https", () => {
+    const message = errorMessageOf({
+      ...validProductionEnv,
+      NODE_ENV: "development",
+      DATABASE_SSL: "disable",
+      HIS_BASE_URL: "http://his.example/app",
+      HIS_TLS_PIN_SHA256: "ab".repeat(32),
+    });
+    expect(message).toContain(
+      "HIS_TLS_PIN_SHA256: ใช้ได้เฉพาะเมื่อ HIS_BASE_URL เป็น https://",
+    );
   });
 
   it("ข้อความ error ไม่มีค่าลับ (บอกแค่ชื่อตัวแปร)", () => {

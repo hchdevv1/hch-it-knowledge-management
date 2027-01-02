@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
-// อ่าน .env.local (ถ้ามี) เพื่อให้ test ได้ค่า HIS_LOGIN_URL และบัญชีทดสอบ HIS
+// อ่าน .env.local (ถ้ามี) เพื่อให้ test ได้ค่า HIS_* และบัญชีทดสอบ HIS
 // ค่าฐานข้อมูลด้านล่างจะทับค่าใน .env.local เสมอ (test ใช้ hchit_km_test เท่านั้น)
 if (existsSync(".env.local")) {
   process.loadEnvFile(".env.local");

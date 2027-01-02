@@ -130,6 +130,7 @@ export function parseEnv(source: Record<string, string | undefined>): Env {
 
 // อ่านจาก process.env ครั้งแรกที่เรียก แล้วจำผลไว้
 // (ไม่ตรวจตอน import เพื่อไม่ให้ `next build` ล้มเมื่อเครื่อง build ไม่มี env ของ production)
+// เซิร์ฟเวอร์เรียกครั้งแรกตอน start ใน src/instrumentation.ts (P5-06) — env ผิด = ไม่ขึ้น
 let cachedEnv: Env | undefined;
 
 export function getEnv(): Env {

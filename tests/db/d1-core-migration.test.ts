@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
-import type { EntityManager } from "typeorm";
 import { getDataSource } from "@/shared/db";
+import { insideRollback } from "./inside-rollback";
 
 // ตรวจกฎสำคัญของ migration 01 D1 core ในฐานข้อมูล hchit_km_test
 // ต่อด้วย role ของแอป (hchit_km_app) — จึงตรวจ "สิทธิ์ของแอป" ไปในตัว
@@ -11,23 +11,6 @@ afterAll(async () => {
   await dataSource.destroy();
 });
 
-// รันงานใน transaction แล้ว ROLLBACK เสมอ — test ไม่ทิ้งข้อมูลไว้ในฐานข้อมูล
-// (ใช้ withTransaction ไม่ได้ เพราะตัวนั้น COMMIT เมื่องานสำเร็จ)
-async function insideRollback<T>(
-  work: (manager: EntityManager) => Promise<T>,
-): Promise<T> {
-  const dataSource = await getDataSource();
-  const queryRunner = dataSource.createQueryRunner();
-  await queryRunner.connect();
-  await queryRunner.startTransaction();
-  try {
-    return await work(queryRunner.manager);
-  } finally {
-    await queryRunner.rollbackTransaction();
-    await queryRunner.release();
-  }
-}
-
 describe("migration 01 D1 core", () => {
   it("สร้างครบ 12 ตาราง", async () => {
     const dataSource = await getDataSource();
@@ -37,20 +20,23 @@ describe("migration 01 D1 core", () => {
         WHERE schemaname = 'hchit_km' AND tablename <> 'typeorm_migrations'
         ORDER BY tablename`,
     );
-    expect(rows.map((row) => row.tablename)).toEqual([
-      "departments",
-      "his_group_mappings",
-      "his_role_sightings",
-      "permissions",
-      "person_groups",
-      "role_permission_scopes",
-      "role_permissions",
-      "roles",
-      "user_departments",
-      "user_groups",
-      "user_roles",
-      "users",
-    ]);
+    // arrayContaining: migration ถัดไปเพิ่มตารางของตัวเองใน schema เดียวกัน
+    expect(rows.map((row) => row.tablename)).toEqual(
+      expect.arrayContaining([
+        "departments",
+        "his_group_mappings",
+        "his_role_sightings",
+        "permissions",
+        "person_groups",
+        "role_permission_scopes",
+        "role_permissions",
+        "roles",
+        "user_departments",
+        "user_groups",
+        "user_roles",
+        "users",
+      ]),
+    );
   });
 
   it("สร้างผู้ใช้ได้ และ status เริ่มต้นเป็น ACTIVE", async () => {

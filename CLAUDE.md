@@ -18,8 +18,10 @@
 ## สถานะปัจจุบัน
 
 - Phase: 5 — Implementation
-- ขั้นที่กำลังทำ: Module 1 — สิทธิ์ (ยังไม่เริ่ม Kickoff); Module 0 ปิดแล้ว 1 ม.ค. 2027 (tag `module-0`)
-- งานแรกของ Module 1: ตรวจ env ตอนเซิร์ฟเวอร์ start (ตอนนี้ตรวจตอนเรียก `getEnv()` ครั้งแรก — ดู `phase-5-implementation/codebase/module-0.md` §9)
+- ขั้นที่กำลังทำ: Module 1 — สิทธิ์ (Kickoff แล้ว 2 ม.ค. 2027); Module 0 ปิดแล้ว 1 ม.ค. 2027 (tag `module-0`)
+- การตัดสินใจระหว่างพัฒนา: `../project-proposal-final/phase-5-implementation/00-decision-log.md` (P5-xx)
+- งานถัดไปของ Module 1: ตรวจ env ตอนเซิร์ฟเวอร์ start (ตอนนี้ตรวจตอนเรียก `getEnv()` ครั้งแรก — ดู `phase-5-implementation/codebase/module-0.md` §9)
+- ชั่วคราว: `HIS_TLS_PIN_SHA256` (P5-05) ต้องลบก่อนเปิดใช้จริง
 - บทเรียนล่าสุด: `../project-proposal-final/phase-5-implementation/lessons/00-setup.md`
 - แผนที่โค้ด: `../project-proposal-final/phase-5-implementation/codebase/README.md` (อัปเดตเมื่อจบแต่ละ Module)
 - Gate 1 ผ่านแล้ว 30 ธ.ค. 2026 (`phase-4-data-api/ai/09-traceability-and-gate-1.md` §5)

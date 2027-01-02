@@ -15,6 +15,14 @@ const postgresUrl = z
     { message: "ต้องขึ้นต้นด้วย postgres:// หรือ postgresql://" },
   );
 
+// ชื่อ path ของ API ใน HIS เช่น loginTrakcareKM — ตัวอักษร ตัวเลข . _ - เท่านั้น (ห้ามมี /)
+const hisPath = z.string().regex(/^[A-Za-z0-9._-]+$/);
+
+// ลายนิ้วมือ SHA-256 ของใบรับรอง: 64 ตัวอักษรฐาน 16 คั่นด้วย : ได้ (เช่น 68:53:3C:…)
+const sha256Fingerprint = z
+  .string()
+  .regex(/^([0-9A-Fa-f]{2}:?){31}[0-9A-Fa-f]{2}$/);
+
 // ---------- รายการตัวแปรทั้งหมด ----------
 
 const baseEnvSchema = z.object({
@@ -29,8 +37,14 @@ const baseEnvSchema = z.object({
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
 
   // ใช้ HIS จริงทุกสภาพแวดล้อม ไม่มีโหมดจำลอง (P0-20)
-  HIS_LOGIN_URL: z.url(),
+  // URL ของแต่ละ API = HIS_BASE_URL + "/" + ชื่อ path (P5-04)
+  HIS_BASE_URL: z.url(),
+  HIS_LOGIN_PATH: hisPath,
+  HIS_USER_INFO_PATH: hisPath,
   HIS_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(8000),
+  // ชั่วคราว (P5-05): ใบรับรอง https ของ HIS ยังไม่ครบชุดและเรียกด้วย IP
+  // จึงตรึงใบรับรองด้วยลายนิ้วมือแทน — ต้องลบออกเมื่อ HIS แก้ใบรับรองแล้ว (ก่อนเปิดใช้จริง)
+  HIS_TLS_PIN_SHA256: sha256Fingerprint.optional(),
 
   SESSION_COOKIE_NAME: z.string().min(1),
   // pepper = ค่าลับสำหรับ HMAC token ก่อนเก็บใน DB ต้องยาวพอที่เดาไม่ได้
@@ -58,8 +72,14 @@ const envSchema = baseEnvSchema.superRefine((env, context) => {
   const isProduction = env.NODE_ENV === "production";
 
   // production ต้องเรียก HIS ผ่าน https เพราะรหัสผ่านผู้ใช้วิ่งผ่านเส้นทางนี้
-  if (isProduction && !env.HIS_LOGIN_URL.startsWith("https://")) {
-    addProblem("HIS_LOGIN_URL", "production ต้องเป็น https://");
+  if (isProduction && !env.HIS_BASE_URL.startsWith("https://")) {
+    addProblem("HIS_BASE_URL", "production ต้องเป็น https://");
+  }
+
+  // การตรึงใบรับรองมีความหมายเฉพาะกับ https
+  const hisUsesHttps = env.HIS_BASE_URL.startsWith("https://");
+  if (env.HIS_TLS_PIN_SHA256 !== undefined && !hisUsesHttps) {
+    addProblem("HIS_TLS_PIN_SHA256", "ใช้ได้เฉพาะเมื่อ HIS_BASE_URL เป็น https://");
   }
 
   // production ต้องเข้ารหัสการเชื่อมต่อฐานข้อมูล
@@ -93,7 +113,7 @@ function describeProblem(issue: z.core.$ZodIssue): string {
 
 // ตรวจค่าจาก object ที่ส่งเข้ามา (ใช้ใน test ได้โดยไม่ต้องแตะ process.env จริง)
 export function parseEnv(source: Record<string, string | undefined>): Env {
-  // ตัวแปรที่เขียนไว้แต่เว้นว่าง (เช่น HIS_LOGIN_URL=) ให้ถือว่าไม่ได้ตั้งค่า
+  // ตัวแปรที่เขียนไว้แต่เว้นว่าง (เช่น HIS_BASE_URL=) ให้ถือว่าไม่ได้ตั้งค่า
   const cleanedSource: Record<string, string | undefined> = {};
   for (const [name, value] of Object.entries(source)) {
     cleanedSource[name] = value === "" ? undefined : value;

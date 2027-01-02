@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { getEnv } from "@/shared/config/env";
+import { allEntities } from "./entities";
 import { toPgSslOption } from "./ssl";
 
 // DataSource = ตัวจัดการการเชื่อมต่อฐานข้อมูลของ TypeORM (ภายในมี connection pool)
@@ -17,8 +18,8 @@ function createAppDataSource(): DataSource {
     // ห้ามให้ TypeORM สร้าง/แก้ตารางเอง — เปลี่ยน schema ด้วย migration เท่านั้น (B-02)
     synchronize: false,
     migrationsRun: false,
-    // entity จะเพิ่มทีละ Domain ตั้งแต่ Module 1
-    entities: [],
+    // entity ของทุก Domain รวมอยู่ใน ./entities.ts
+    entities: allEntities,
     extra: { max: env.DATABASE_POOL_MAX },
   });
 }

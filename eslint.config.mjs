@@ -33,6 +33,9 @@ export default defineConfig([
         { pattern: "src/modules/*/index.ts", category: "public-api" },
         // ข้อยกเว้นเดียวของ src/app → shared/db: GET /health ต้องตรวจการเชื่อมต่อฐานข้อมูล (Phase 4 07 §2)
         { pattern: "src/app/health/route.ts", category: "health-route" },
+        // รายการ entity ของแต่ละ module — ให้ shared/db/entities.ts ลงทะเบียนกับ DataSource (P5-08)
+        { pattern: "src/modules/*/entities/index.ts", category: "entity-list" },
+        { pattern: "src/shared/db/entities.ts", category: "entity-registry" },
       ],
     },
     rules: {
@@ -107,6 +110,21 @@ export default defineConfig([
                   element: {
                     types: ["shared", "shared-db", "shared-ui", "shared-lib"],
                   },
+                },
+              },
+            },
+
+            // ข้อยกเว้นเดียวของ shared → modules: shared/db/entities.ts อ่านรายการ entity ของแต่ละ module
+            // (TypeORM ต้องรู้จัก entity ทุกตัวตอนเชื่อมต่อ — P5-08)
+            {
+              from: {
+                element: { type: "shared-db" },
+                file: { categories: "entity-registry" },
+              },
+              allow: {
+                to: {
+                  element: { type: "module" },
+                  file: { categories: "entity-list" },
                 },
               },
             },
